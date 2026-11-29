@@ -6,6 +6,7 @@ def batch_iterator(X, y=None, batch_size=64):
     for i in np.arange(0, n_samples, batch_size):
         begin, end = i , min(i+batch_size, n_samples)
         if y is not None:
+            # numpy arrary slicing is half open
             batches.append([X[begin:end], y[begin:end]])
         else:
             batches.append(X[begin:end])
